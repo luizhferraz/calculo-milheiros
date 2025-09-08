@@ -79,6 +79,13 @@ function showError(message) {
     errorDiv.classList.remove('hidden');
 }
 
+function limparCampos() {
+    document.getElementById('points').value = '';
+    document.getElementById('value').value = '';
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('error').classList.add('hidden');
+}
+
 // Chamar funções de formatação ao carregar o script
 formatarCampoPontos();
 formatarCampoValor();

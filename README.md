@@ -8,12 +8,17 @@ Aplicativo web simples para calcular o valor do milheiro de pontos em programas 
 - Interface responsiva para desktop e mobile
 - Validação de entrada de dados
 - Exibição clara do resultado
+- **Botão Limpar** para reiniciar os campos e resultado
+- **Formatação automática**:
+  - Campo de pontos: insere ponto a cada 3 dígitos (ex: 10.000)
+  - Campo de valor: insere ponto para milhar e vírgula para decimais (ex: 1.234,56)
 
 ## Como Usar
 
 1. Insira a quantidade total de pontos adquiridos
 2. Insira o valor total pago em reais
 3. Clique em "Calcular" para ver o resultado
+4. Clique em "Limpar" para reiniciar os campos
 
 ## Exemplos
 
