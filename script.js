@@ -1,3 +1,39 @@
+function formatarCampoPontos() {
+    // Formatação automática do campo de pontos
+    const pointsInput = document.getElementById('points');
+    pointsInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        if (value) {
+            value = value.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+        e.target.value = value;
+    });
+}
+
+function formatarCampoValor() {
+    // Formatação automática do campo de valor
+    const valueInput = document.getElementById('value');
+    valueInput.addEventListener('input', function(e) {
+        let value = e.target.value.replace(/\D/g, '');
+        // Remove zeros à esquerda
+        value = value.replace(/^0+/, '');
+        if (value.length > 2) {
+            let intPart = value.slice(0, -2);
+            let decimalPart = value.slice(-2);
+            // Se intPart estiver vazio, coloca 0
+            intPart = intPart ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.') : '0';
+            value = intPart + ',' + decimalPart;
+        } else if (value.length === 2) {
+            value = '0,' + value;
+        } else if (value.length === 1) {
+            value = '0,0' + value;
+        } else {
+            value = '';
+        }
+        e.target.value = value;
+    });
+}
+
 function calculateMilheiro() {
     // Get form elements
     const pointsInput = document.getElementById('points');
@@ -9,9 +45,9 @@ function calculateMilheiro() {
     resultDiv.classList.add('hidden');
     errorDiv.classList.add('hidden');
 
-    // Get input values
-    const points = parseFloat(pointsInput.value);
-    const value = parseFloat(valueInput.value);
+    // Obter valores formatados e converter para número
+    const points = parseInt(pointsInput.value.replace(/\./g, ''));
+    const value = parseFloat(valueInput.value.replace(/\./g, '').replace(/,/g, '.') );
 
     // Validate inputs
     if (!points || !value) {
@@ -42,3 +78,7 @@ function showError(message) {
     errorDiv.textContent = message;
     errorDiv.classList.remove('hidden');
 }
+
+// Chamar funções de formatação ao carregar o script
+formatarCampoPontos();
+formatarCampoValor();
